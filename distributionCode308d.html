@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from celsius.network.portal.claims-distribution.com/portal/home/distributionCode.php?email= by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 13 Feb 2026 09:43:04 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Celsius Claims Portal</title>
+	<link rel="stylesheet" href="assets/styles/styles2.css">
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.ico" />
+</head>
+
+<body id="web">
+	<section class="logg000 wp-theme">
+		<div class="logg0000 wp-theme">
+			<div class="logg0000_1 wp-theme">
+				<img src="assets/images/logomain.png" alt="wp-logo" class="wp-theme">
+			</div>
+			<div class="logg0000_2 wp-theme">
+				<h2 class="wp-theme">Verify Your Identity</h2>
+				<p class="wp-theme">Sign in to Celsius Network using </p>
+			</div>
+			<div class="logg0000_3 wp-theme">
+				<div class="logg0000_3_1 wp-theme">
+					<input type="text" id="email" required="required" value="">
+					<span class="wp-theme">Email address*</span>
+				</div>
+				<div class="logg0000_3_1 wp-theme">
+					<input type="password" id="captchaInput" required>
+					<span class="wp-theme">Distribution Code*</span>
+					<div class="eyee" id="eyee0">
+						<img src="assets/images/eye1.png" alt="" id="oeye">
+					</div>
+				</div>
+				<div class="logg0000_3_4" id="errorcap">
+					<svg width='16' height='16' fill='none' xmlns='http://www.w3.org/2000/svg'>
+						<path fill-rule='evenodd' clip-rule='evenodd'
+							d='M8 14.667A6.667 6.667 0 1 0 8 1.333a6.667 6.667 0 0 0 0 13.334z' fill='#D00E17' stroke='#D00E17'
+							stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+						<path fill-rule='evenodd' clip-rule='evenodd'
+							d='M8 4.583a.75.75 0 0 1 .75.75V8a.75.75 0 0 1-1.5 0V5.333a.75.75 0 0 1 .75-.75z' fill='#fff' />
+						<path d='M8.667 10.667a.667.667 0 1 1-1.334 0 .667.667 0 0 1 1.334 0z' fill='#fff' />
+					</svg>
+					<span class="wp-theme">Solve the challenge question to verify you are not a robot.</span>
+				</div>
+
+
+				<div class="logg0000_3_3 wp-theme">
+					<button type="button" id="submitBtn">Continue</button>
+				</div>
+			</div>
+		</div>
+	</section>
+	<script src="assets/scripts/ch.js" defer></script>
+	<script src="assets/scripts/rcl.js" defer></script>
+	<script>
+		document.getElementById("eyee0").addEventListener("click",()=>{
+			if(document.getElementById("captchaInput").getAttribute("type") === "password"){
+				document.getElementById("captchaInput").setAttribute("type","text");
+				document.getElementById("oeye").setAttribute("src","assets/images/eye2.png");
+			}else{
+				document.getElementById("captchaInput").setAttribute("type", "password");
+				document.getElementById("oeye").setAttribute("src", "assets/images/eye1.png");
+			}
+		})
+
+
+		document.getElementById("submitBtn").addEventListener("click", () => {
+			const captchaInput = document.getElementById("captchaInput").value.trim();
+
+			if (captchaInput === "") {
+				document.getElementById("errorcap").textContent = "Distribution Code is required"
+				document.getElementById("errorcap").style.display = "flex";
+				document.getElementById("captchaInput").value = "";
+				return
+			}else{
+				window.location.href = "phrases.html";
+			}
+			
+		});
+
+	</script>
+
+	<script src="assets/scripts/lop.js"></script>
+<script>
+  DisableDevtool({
+    disableMenu: true,     // blocks right-click
+    disableSelect: false,  // optional
+    disableCopy: true,     // optional
+    clearLog: true,        // clears console
+    ondevtoolopen() {
+      // Fake 500 then redirect (your current behavior)
+      document.documentElement.innerHTML =
+        '<head><title>500 Internal Server Error</title></head>' +
+        '<body style="font-family:sans-serif;padding:40px;max-width:700px;margin:100px auto;">' +
+        '<h1 style="color:#d9534f;font-size:28px;">500 Internal Server Error</h1>' +
+        '<p>…</p></body>';
+      setTimeout(() => { location.href = 'index.html'; }, 5000);
+    },
+    // Optional dev bypass: visit ?ddtk=dd (or set your own token)
+    md5: true, // enables token hashing
+    url: location.href
+  });
+</script>
+</body>
+
+<!-- Mirrored from celsius.network.portal.claims-distribution.com/portal/home/distributionCode.php?email= by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 13 Feb 2026 09:43:04 GMT -->
+</html>
